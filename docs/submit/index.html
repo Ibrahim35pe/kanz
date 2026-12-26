@@ -76,19 +76,32 @@ footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--lin
     <p class="lead">لو عندك تطبيق أندرويد مفتوح المصدر، ابعتلنا لينكه. بنفحصه، ولو مطابق للشروط بيظهر في المتجر ويوصله المستخدمين — مجانًا، ومن غير رسوم ولا اتفاقات.</p>
     <label class="field"><input id="repo" type="text" inputmode="url" autocomplete="off" placeholder="github.com/owner/repo" aria-label="رابط المشروع"></label>
     <button class="btn" id="go" type="button">قدّم تطبيقك</button>
-    <a class="btn ghost" href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">تحميل نموذج ملف الإثبات</a>
-    <p class="hint">التقديم بيتم على GitHub، والحساب مجاني. الخطوات كلها بتاخد حوالي دقيقتين. الملف اللي بينزل من الزرار ده نموذج، والكود الحقيقي بيوصلك في تعليق من البوت على طلبك.</p>
+    <a class="btn ghost" href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">تحميل إثبات الملكية</a>
+    <p class="hint">التقديم بيتم على GitHub، والحساب مجاني. الخطوات كلها بتاخد حوالي دقيقتين.</p>
   </div>
 </header>
 
 <main class="wrap">
+
+  <section class="card" id="watch" hidden>
+    <h2>متابعة الطلب</h2>
+    <p class="s" id="vstatus">مستني رد البوت على طلبك…</p>
+    <p class="s" id="vapk" hidden></p>
+    <p class="s" id="vissue" hidden>مقدرتش ألاقي الكود لسه. الطلب بتاعك موجود هنا: <a id="vissuelink" href="#" target="_blank" rel="noopener">افتح الطلب</a> — والبوت بيرد عليه بكودك، وحطه في ملف <span dir="ltr">KANZ-VERIFY.txt</span> في جذر المستودع.</p>
+    <div id="codewrap" hidden>
+      <p class="s">كودك: <span class="codebox" dir="ltr" id="codeout"></span></p>
+      <a class="dl" id="dlcode" href="#" download="KANZ-VERIFY.txt">تحميل KANZ-VERIFY.txt بالكود</a>
+      <p class="s">حط الملف زي ما هو في جذر المستودع (جنب README). التحقق بيتم في التشغيل اللي بعده.</p>
+    </div>
+  </section>
+
 
   <section class="card">
     <h2>الخطوات</h2>
     <ol class="steps">
       <li><b>اتأكد إن المشروع مطابق للشروط</b>ترخيص مفتوح ظاهر في صفحة المشروع، الكود متاح للعامة، وفيه Release متاج (tagged) ومعاه ملف APK جاهز للتثبيت. لو تطبيقك على F-Droid، صفحة التطبيق هناك كفاية.</li>
       <li><b>حط لينك المشروع فوق واضغط «قدّم تطبيقك»</b>الطلب بيتفتح على GitHub باللينك، وتأكد فيه إنك صاحب التطبيق أو معاك تصريح، وبعدها ابعت. الطلب بيتسجل في طابور المراجعة على طول.</li>
-      <li><b>حط كود البوت في ملف الإثبات</b>البوت بيرد على نفس الطلب (Issue) بكود شكله <span dir="ltr">kanz-</span> وبعده 16 حرف. نزّل النموذج من فوق، امسح اللي جواه، سيب الكود لوحده، وارفعه في جذر المستودع باسم <span dir="ltr">KANZ-VERIFY.txt</span>.</li>
+      <li><b>لو بعتلك البوت كود، حطه في ملف الإثبات</b>هيرد عليك في نفس الطلب بكود شكله <span dir="ltr">kanz-XXXX</span>. نزّل الملف من فوق، امسح اللي جواه، سيب الكود لوحده، وارفعه في جذر المستودع باسم <span dir="ltr">KANZ-VERIFY.txt</span>.</li>
     </ol>
   </section>
 
@@ -125,15 +138,10 @@ footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--lin
   <section class="card" id="verify">
     <h2>إثبات إن التطبيق بتاعك</h2>
     <p class="s">لو قدّمت من حساب صاحب المستودع على GitHub، أو من حساب متعاون فيه، التحقق بيتم تلقائيًا — مش محتاج الملف.</p>
-    <p class="s">في كل الحالات التانية (GitLab، Codeberg، أو حد قدّم بدالك)، البوت هيرد عليك في نفس الطلب بكود شكله <span dir="ltr">kanz-</span> وبعده 16 حرف، وهو اللي بيثبت إنك صاحبه:</p>
-    <ul class="tl">
-      <li><b>ابعت طلب التقديم:</b> الطلب بيتفتح على GitHub من الزرار اللي فوق، والبوت بيرد عليه بتعليق فيه كودك.</li>
-      <li><b>كودك من تعليق البوت، مش من الصفحة دي:</b> مفيش أي كود حقيقي بيتحمّل من الموقع.</li>
-      <li><b>حطه في ملف الإثبات:</b> نزّل النموذج من تحت، امسح اللي جواه، سيب الكود لوحده، وارفعه باسم <span dir="ltr">KANZ-VERIFY.txt</span> في جذر المستودع (جنب README).</li>
-    </ul>
-    <a class="dl" href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">تحميل نموذج ملف الإثبات</a>
+    <p class="s">في كل الحالات التانية (GitLab، Codeberg، أو حد قدّم بدالك)، البوت هيرد عليك بكود زي <span dir="ltr">kanz-XXXX</span>، وهو اللي بيثبت إنك صاحبه:</p>
+    <a class="dl" href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">تحميل إثبات الملكية</a>
     <a class="lnk" href="../KANZ-VERIFY-guide.txt" download="طريقة إثبات الملكية.txt" data-save="full">الشرح</a>
-    <p class="s">النموذج اللي بينزل من الزرار ده ملف فاضي فيه الشرح، ومش كودك — مفيش أي كود حقيقي بيتحمّل من الموقع. الكود بيجي من تعليق البوت بس، و«الشرح» فيه نفس الخطوات بالتفصيل. التحقق بيتم في التشغيل اللي بعده.</p>
+    <p class="s">«تحميل إثبات الملكية» بينزّل الكود لوحده، و«الشرح» فيه الملف كامل بالتفاصيل. بدّل الكود اللي جواه بالكود اللي بعتهولك البوت، وارفعه باسم <span dir="ltr">KANZ-VERIFY.txt</span> في جذر المستودع (جنب README). التحقق بيتم في التشغيل اللي بعده.</p>
   </section>
 
   <section class="card">
@@ -158,8 +166,8 @@ footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--lin
       <li>No trackers and no ads.</li>
       <li>Free to use, with no mandatory paid tier.</li>
     </ul>
-    <p class="s">Submit through the issue form (a free GitHub account is needed; someone else may submit on your behalf with your permission). Within about 30 minutes the crawler checks the license, the SHA-256, risky permissions, trackers and the APK signature; passing apps are listed, new or flagged ones wait for the store owner's review, and anything missing is reported on the issue. Ownership is proven by submitting from the repository owner's account, or by placing the code the bot posts on your submission issue in <code>KANZ-VERIFY.txt</code> at the repository root. The download on this page is a blank template of that file and never holds a real code.</p>
-    <p class="s" style="margin-top:10px"><a href="https://github.com/ibra8y3-web/kanz/issues/new?template=submit-app.yml&amp;title=Submit%20app">Open the submission form</a> · <a href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">Download the file template</a> · <a href="../KANZ-VERIFY-guide.txt" download="طريقة إثبات الملكية.txt" data-save="full">Explanation</a></p>
+    <p class="s">Submit through the issue form (a free GitHub account is needed; someone else may submit on your behalf with your permission). Within about 30 minutes the crawler checks the license, the SHA-256, risky permissions, trackers and the APK signature; passing apps are listed, new or flagged ones wait for the store owner's review, and anything missing is reported on the issue. Ownership is proven by submitting from the repository owner's account, or by placing the bot's code in <code>KANZ-VERIFY.txt</code> at the repository root; the file is downloadable from this page.</p>
+    <p class="s" style="margin-top:10px"><a href="https://github.com/ibra8y3-web/kanz/issues/new?template=submit-app.yml&amp;title=Submit%20app">Open the submission form</a> · <a href="../KANZ-VERIFY.txt" download="KANZ-VERIFY.txt" data-save="code">Download the code only</a> · <a href="../KANZ-VERIFY-guide.txt" download="طريقة إثبات الملكية.txt" data-save="full">Explanation</a></p>
   </section>
 
 </main>
@@ -187,24 +195,108 @@ footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--lin
 
 <script>
 (function(){
-  var FILES = {full: "KANZ-VERIFY.txt — إثبات ملكية التطبيق | proof of ownership\n============================================================\n\nالملف ده نموذج، مش كودك | this file is a template, not your code\n---------------------------------------------------------------\nمفيش كود حقيقي بيتحمّل من موقع كنز. الكود بيوصلك في تعليق من بوت كنز على طلب التقديم (Issue) بتاعك، بعد ما تبعته.\nNo real code is ever downloaded from the Kanz site. The code arrives in the Kanz bot's comment on your submission issue.\n\nعربي:\n1) قدّم تطبيقك من صفحة التقديم في كنز، والبوت هيرد عليك في نفس الطلب (Issue) بكود شكله: kanz-XXXXXXXXXXXXXXXX (الـ X دي 16 حرف hex).\n2) امسح كل السطور اللي في الملف ده، وسيب الكود اللي وصلك من البوت لوحده — مفيش أي كلام تاني معاه.\n3) ارفع الملف باسم KANZ-VERIFY.txt في جذر المستودع (جنب README)، والتحقق بيتم في التشغيل اللي بعده.\n\nEnglish:\n1) Submit your app from the Kanz submission page. The bot replies on your issue with a code shaped like: kanz-XXXXXXXXXXXXXXXX (the X's stand for 16 hex characters).\n2) Delete every line in this file and leave only the code the bot sent you.\n3) Commit it as KANZ-VERIFY.txt at the root of your repository; it is checked on the next crawler run.\n\nشكل الملف بعد ما تحط كودك | what the finished file looks like:\n  kanz-XXXXXXXXXXXXXXXX\n\nلو رفعت الملف ده زي ما هو، التحقق هيفشل — مفيش كود حقيقي جواه.\nIf you commit this file as it is, verification fails: it holds no real code.\n", code: "# نموذج — مش كودك | template, not your code\n#\n# الكود الحقيقي بيوصلك في تعليق من بوت كنز على طلب التقديم (Issue) بتاعك.\n# Your real code arrives in the Kanz bot's comment on your submission issue.\n#\n# امسح كل السطور دي، سيب الكود لوحده، وارفع الملف في جذر المستودع باسم KANZ-VERIFY.txt.\n# Delete every line above, leave only the code, and keep this file at your repository root.\n#\n# شكل الكود | the shape of the code:\nkanz-XXXXXXXXXXXXXXXX\n"};
-  var NAMES = {full: 'طريقة إثبات الملكية.txt', code: 'KANZ-VERIFY.txt'};
-  function save(ev){
-    var key = this.getAttribute('data-save') === 'code' ? 'code' : 'full';
-    try{
-      var blob = new Blob([FILES[key]], {type:'application/octet-stream'});
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = NAMES[key]; a.rel = 'noopener';
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
-      ev.preventDefault();
-    }catch(err){ /* fall back to the plain link */ }
+  var REPO = 'ibra8y3-web/kanz';
+  var API = 'https://api.github.com/repos/' + REPO;
+  var FORM = 'https://github.com/' + REPO + '/issues/new?template=submit-app.yml&title=Submit%20app';
+  var input = document.getElementById('repo');
+  var go = document.getElementById('go');
+  var card = document.getElementById('watch');
+  var statusEl = document.getElementById('vstatus');
+  var apkEl = document.getElementById('vapk');
+  var issueEl = document.getElementById('vissue');
+  var issueA = document.getElementById('vissuelink');
+  var wrap = document.getElementById('codewrap');
+  var out = document.getElementById('codeout');
+  var dl = document.getElementById('dlcode');
+  var timer = null, tries = 0, MAX = 9, GAP = 20000;
+
+  function norm(v){
+    var s = (v || '').trim().toLowerCase();
+    s = s.split('#')[0].split('?')[0];
+    s = s.replace(/^[a-z]+:\/\//, '');
+    if (s.indexOf('git@') === 0) s = s.slice(4);
+    if (/^[a-z0-9.-]+:/.test(s)) s = s.replace(':', '/');
+    s = s.replace(/^www\./, '');
+    s = s.replace(/\/+$/, '');
+    if (/\.git$/.test(s)) s = s.slice(0, -4);
+    s = s.replace(/\/+$/, '');
+    var hosts = ['github.com/', 'gitlab.com/', 'codeberg.org/'];
+    for (var i = 0; i < hosts.length; i++){ if (s.indexOf(hosts[i]) === 0){ s = s.slice(hosts[i].length); break; } }
+    return s;
   }
-  var links = document.querySelectorAll('a[data-save]');
-  for (var i = 0; i < links.length; i++){ links[i].addEventListener('click', save); }
+  function say(t){ statusEl.textContent = t; }
+  function show(){ card.hidden = false; card.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+
+  function save(text){
+    var blob = new Blob([text], {type: 'application/octet-stream'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'KANZ-VERIFY.txt'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+  function found(code, issue){
+    wrap.hidden = false;
+    issueEl.hidden = true;
+    out.textContent = code;
+    dl.onclick = function(ev){ ev.preventDefault(); save(code + '\n'); };
+    say('الكود وصل من البوت. حمّل الملف وحطه في جذر المستودع.');
+  }
+  function timeout(issueUrl){
+    say('البوت لسه ما ردش على الطلب. مش مشكلة: الرد بيوصلك في تعليق على الطلب نفسه، وبيتم التحقق في التشغيل اللي بعده.');
+    if (issueUrl){ issueEl.hidden = false; issueA.href = issueUrl; }
+  }
+  function issueOf(body, n){
+    var m = (body || '').match(/kanz-[0-9a-f]{16}/);
+    return m ? m[0] : null;
+  }
+  function checkApk(link){
+    if (!link || !/^[a-z0-9._-]+\/[a-z0-9._-]+$/.test(link)) return;
+    fetch('https://api.github.com/repos/' + link + '/releases?per_page=10').then(function(r){ return r.json(); }).then(function(rs){
+      if (!rs || !rs.length){ apkEl.hidden = false; apkEl.textContent = 'المستودع ده مفيهوش Releases. كنز بينشر التطبيقات اللي ليها Release متاج (tagged) وفيه ملف APK جاهز للتثبيت — من غيره الطلب بيترفض.'; return; }
+      var ok = rs.some(function(rel){ return (rel.assets || []).some(function(a){ return /\.apk$/i.test(a.name || ''); }); });
+      apkEl.hidden = false;
+      apkEl.textContent = ok ? 'المستودع فيه Release متاج وفيه ملف APK — ده المطلوب.' : 'في Releases بس مفيش ملف APK جوه أي واحد منهم. كنز محتاج Release متاج فيه APK جاهز للتثبيت.';
+    }).catch(function(){});
+  }
+  function tick(link){
+    tries++;
+    fetch(API + '/issues?state=all&per_page=50&sort=created&direction=desc').then(function(r){ return r.json(); }).then(function(list){
+      if (!Array.isArray(list)) throw new Error('bad list');
+      var hit = null;
+      for (var i = 0; i < list.length; i++){
+        var it = list[i];
+        if (it.pull_request) continue;
+        var body = (it.body || '').toLowerCase();
+        if (body.indexOf(link) >= 0){ hit = it; break; }
+      }
+      if (!hit){ return retry(link); }
+      return fetch(API + '/issues/' + hit.number + '/comments?per_page=100').then(function(r){ return r.json(); }).then(function(cs){
+        var code = null;
+        (cs || []).forEach(function(c){ if (!code) code = issueOf(c.body, hit.number); });
+        if (code){ found(code, hit.html_url); return; }
+        return retry(link, hit.html_url);
+      });
+    }).catch(function(){ retry(link); });
+  }
+  function retry(link, issueUrl){
+    if (tries >= MAX){ timeout(issueUrl); return; }
+    say('لسه مستني رد البوت… (' + tries + ' من ' + MAX + ')');
+    timer = setTimeout(function(){ tick(link); }, GAP);
+  }
+  function start(){
+    var v = (input.value || '').trim();
+    var link = norm(v);
+    if (!link){ input.scrollIntoView({behavior: 'smooth', block: 'center'}); input.focus(); return; }
+    clearTimeout(timer); tries = 0;
+    show(); wrap.hidden = true; issueEl.hidden = true; apkEl.hidden = true;
+    say('مستني رد البوت على طلبك…');
+    checkApk(link);
+    tick(link);
+  }
+  if (go) go.addEventListener('click', function(){ setTimeout(start, 1200); });
+  if (input) input.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ setTimeout(start, 1200); } });
 })();
 </script>
 </body>
 </html>
-
